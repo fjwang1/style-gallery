@@ -4,7 +4,6 @@
   const els = {
     grid: document.getElementById("styleGrid"),
     search: document.getElementById("searchInput"),
-    stats: document.getElementById("libraryStats"),
     dialog: document.getElementById("styleDialog"),
     close: document.getElementById("closeDialogButton"),
     prev: document.getElementById("prevImageButton"),
@@ -49,14 +48,12 @@
   }
 
   function styleSearchText(style) {
-    const tags = style.tags || [];
     const visualDna = style.visualDna ? Object.values(style.visualDna).flat() : [];
     return normalize(
       [
         style.name,
         style.summary,
         style.folderName,
-        tags.join(" "),
         visualDna.join(" ")
       ].join(" ")
     );
@@ -80,7 +77,6 @@
         <button class="card-button" type="button" aria-label="打开 ${escapeHtml(style.name)}">
           <div class="cover-wrap">
             <img src="${escapeHtml(style.cover)}" alt="${escapeHtml(style.name)} 封面" loading="lazy" />
-            <span class="card-badge">Style ${String(style.number).padStart(2, "0")}</span>
           </div>
           <div class="card-body">
             <h2>${escapeHtml(style.name)}</h2>
@@ -95,18 +91,12 @@
     els.grid.append(fragment);
   }
 
-  function renderStats(styles) {
-    const imageCount = styles.reduce((sum, style) => sum + style.images.length, 0);
-    els.stats.textContent = `${styles.length} 个风格 · ${imageCount} 张图`;
-  }
-
   function filterStyles() {
     const query = normalize(els.search.value);
     const styles = query
       ? library.styles.filter((style) => styleSearchText(style).includes(query))
       : library.styles;
     renderCards(styles);
-    renderStats(styles);
   }
 
   function openStyle(styleId, imageIndex = 0) {
