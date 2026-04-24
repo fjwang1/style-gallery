@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="一个面向人和 AI 的平面设计风格参考库，用于收藏、浏览和复刻特定视觉风格。"
+    />
+    <title>平面设计风格库</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>平面设计风格库</h1>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="筛选风格">
+        <label class="search-box">
+          <span>搜索</span>
+          <input id="searchInput" type="search" placeholder="风格、标签、元素" autocomplete="off" />
+        </label>
+        <div class="library-stats" id="libraryStats"></div>
+      </section>
+
+      <section class="style-grid" id="styleGrid" aria-live="polite"></section>
+    </main>
+
+    <dialog class="style-dialog" id="styleDialog" aria-labelledby="dialogTitle">
+      <button class="icon-button close-button" id="closeDialogButton" type="button" aria-label="关闭" title="关闭">
+        ×
+      </button>
+
+      <div class="dialog-layout">
+        <section class="image-stage" aria-label="图片轮播">
+          <button class="icon-button nav-button prev-button" id="prevImageButton" type="button" aria-label="上一张" title="上一张">
+            ‹
+          </button>
+          <figure class="active-frame" id="activeFrame">
+            <div class="image-fit-box" id="imageFitBox">
+              <img id="activeImage" alt="" />
+            </div>
+            <figcaption>
+              <span id="activeCaption"></span>
+              <span id="activeCounter"></span>
+            </figcaption>
+          </figure>
+          <button class="icon-button nav-button next-button" id="nextImageButton" type="button" aria-label="下一张" title="下一张">
+            ›
+          </button>
+          <div class="filmstrip" id="filmstrip" aria-label="图片缩略图"></div>
+        </section>
+
+        <aside class="detail-panel">
+          <h2 id="dialogTitle"></h2>
+          <div class="section-title-row">
+            <h3>提示词</h3>
+            <button class="small-button" id="copyPromptButton" type="button">复制</button>
+          </div>
+          <pre class="prompt-box" id="promptBox"></pre>
+        </aside>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./data/styles.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
