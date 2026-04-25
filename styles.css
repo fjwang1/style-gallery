@@ -444,19 +444,36 @@ h1 {
   .style-dialog {
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     max-width: 100vw;
     max-height: 100vh;
+    max-height: 100dvh;
     border-radius: 0;
+    overflow-y: auto;
   }
 
   .dialog-layout {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 68vh) minmax(0, 1fr);
+    display: block;
+    min-height: 100%;
+  }
+
+  .image-stage {
+    height: 68vh;
+    height: min(68dvh, 620px);
+    min-height: 420px;
   }
 
   .detail-panel {
     border-left: 0;
     border-top: 1px solid var(--line);
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .prompt-box {
+    flex: none;
+    min-height: 0;
+    overflow: visible;
   }
 }
 
@@ -491,6 +508,6 @@ h1 {
   }
 
   .prompt-box {
-    max-height: 240px;
+    max-height: none;
   }
 }
